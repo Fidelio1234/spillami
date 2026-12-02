@@ -192,9 +192,16 @@ function AdminProducts({ products, loading, error, refetch }) {
   const [modal, setModal] = useState({ open: false, id: null, name: '' })
   const navigate = useNavigate()
 
-  const filtered = products.filter((p) =>
-    p.name.toLowerCase().includes(search.toLowerCase())
-  )
+  const q = search.trim().toLowerCase()
+  const filtered = products.filter((p) => {
+    if (!q) return true
+    const category = (p.category || '').toLowerCase()
+    return (
+      p.name.toLowerCase().includes(q) ||
+      category.includes(q) ||
+      category.replace(/-/g, ' ').includes(q) // "borse handmade" trova "borse-handmade"
+    )
+  })
 
   const handleDelete = async () => {
     setDeleting(modal.id)
