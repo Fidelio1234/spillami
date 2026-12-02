@@ -30,8 +30,8 @@ export default function ChiSiamoPage() {
         <section className={styles.section}>
           <h2>Contattaci</h2>
           <p>Hai domande o vuoi saperne di più? Scrivici a{' '}
-            <a href="mailto:smartshop2026@libero.it" style={{ color: '#C86B3C', fontWeight: '600', textDecoration: 'none' }}>
-              smartshop2026@libero.it
+            <a href="mailto:smartshop.ordini@gmail.com" style={{ color: '#C86B3C', fontWeight: '600', textDecoration: 'none' }}>
+              smartshop.ordini@gmail.com
             </a>
           </p>
         </section>

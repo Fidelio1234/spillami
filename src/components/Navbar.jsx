@@ -41,7 +41,7 @@ export default function Navbar({ onCartOpen }) {
         </Link>
 
         <ul className={`${styles.links} ${menuOpen ? styles.linksOpen : ''}`}>
-          <li><NavLink to="/shop" end className={({ isActive }) => isActive ? styles.active : ''}>Shop</NavLink></li>
+         {/* <li><NavLink to="/shop" end className={({ isActive }) => isActive ? styles.active : ''}>Shop</NavLink></li>  */}
 
           {mainCategories.map((cat) => (
             <li

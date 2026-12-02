@@ -5,7 +5,7 @@ export default function ResiPage() {
     <main className={styles.page}>
       <div className={styles.container}>
         <h1 className={styles.title}>Resi e Rimborsi</h1>
-        <p className={styles.meta}>DMI di Ivan De Mitri · Via Cagliari n. 6 · P.IVA 04623570753 · smartshop2026@libero.it</p>
+        <p className={styles.meta}>DMI di Ivan De Mitri · Via Cagliari n. 6 · P.IVA 04623570753 · smartshop.ordini@gmail.com</p>
 
         <section className={styles.section}>
           <h2>1. Diritto di recesso</h2>
@@ -14,7 +14,7 @@ export default function ResiPage() {
 
         <section className={styles.section}>
           <h2>2. Come richiedere un reso</h2>
-          <p>Per avviare una procedura di reso, scrivi a <strong>smartshop2026@libero.it</strong> indicando:</p>
+          <p>Per avviare una procedura di reso, scrivi a <strong>smartshop.ordini@gmail.com</strong> indicando:</p>
           <ul>
             <li>Nome e cognome</li>
             <li>Numero d'ordine</li>

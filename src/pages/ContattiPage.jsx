@@ -12,10 +12,10 @@ export default function ContattiPage() {
           <p>Per qualsiasi domanda, informazione o assistenza puoi contattarci via email:</p>
           <p style={{ marginTop: '0.75rem' }}>
             <a
-              href="mailto:smartshop2026@libero.it"
+              href="mailto:smartshop.ordini@gmail.com"
               style={{ color: '#C86B3C', fontWeight: '600', textDecoration: 'none' }}
             >
-              smartshop2026@libero.it
+              smartshop.ordini@gmail.com
             </a>
           </p>
           <p style={{ marginTop: '0.75rem', color: '#6B6660' }}>

@@ -25,11 +25,11 @@ const faqs = [
   },
   {
     q: 'Posso modificare o annullare un ordine?',
-    a: 'Contattaci il prima possibile a smartshop2026@libero.it. Se l\'ordine non è ancora stato spedito, faremo il possibile per accontendarti.',
+    a: 'Contattaci il prima possibile a smartshop.ordini@gmail.com. Se l\'ordine non è ancora stato spedito, faremo il possibile per accontentarti.',
   },
   {
     q: 'Come posso contattarvi?',
-    a: 'Puoi scriverci a smartshop2026@libero.it. Ti risponderemo entro 24-48 ore nei giorni lavorativi.',
+    a: 'Puoi scriverci a smartshop.ordini@gmail.com. Ti risponderemo entro 24-48 ore nei giorni lavorativi.',
   },
 ]
 

@@ -1,4 +1,4 @@
-import { useState, useMemo, memo, useLayoutEffect, useRef } from 'react'
+import { useState, useMemo, useLayoutEffect, useRef } from 'react'
 import { Link, useSearchParams, useNavigationType } from 'react-router-dom'
 import { useCartStore } from '../store/cartStore'
 import { useProducts } from '../hooks/useProducts'
@@ -24,19 +24,20 @@ function SkeletonCard() {
 function ShopPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [search, setSearch] = useState('')
-  const [sortBy, setSortBy] = useState('default')
   const [addedIds, setAddedIds] = useState(new Set())
   const addItem = useCartStore((s) => s.addItem)
 
+  // Ordinamento fisso: dal più recente
+  const sortBy = 'default'
+
+  // La categoria arriva dal menu in alto (?cat=...)
   const activeCategory = searchParams.get('cat') || 'tutti'
 
   const { products: allProducts, loading, error } = useProducts({ sortBy, category: activeCategory })
   const { categories: dbCategories } = useCategories()
 
-  const CATEGORIES = useMemo(() => [
-    { id: 'tutti', label: 'Tutti' },
-    ...dbCategories.map((c) => ({ id: c.slug, label: c.name }))
-  ], [dbCategories])
+  const activeCategoryName =
+    dbCategories.find((c) => c.slug === activeCategory)?.name || activeCategory
 
   const products = useMemo(() => {
     let list = allProducts
@@ -69,15 +70,8 @@ function ShopPage() {
     return list
   }, [allProducts, activeCategory, search, dbCategories])
 
-  const countByCategory = useMemo(() => {
-    const map = {}
-    allProducts.forEach((p) => { map[p.category] = (map[p.category] || 0) + 1 })
-    return map
-  }, [allProducts])
-
-  const setCategory = (cat) => {
-    if (cat === 'tutti') searchParams.delete('cat')
-    else searchParams.set('cat', cat)
+  const clearCategory = () => {
+    searchParams.delete('cat')
     setSearchParams(searchParams)
   }
 
@@ -123,59 +117,69 @@ function ShopPage() {
 
   return (
     <main className={styles.page}>
-      <div className={styles.pageHead}>
-        <div className={styles.pageHeadInner}>
-          <h1 className={styles.pageTitle}>Lasciati guidare dalla curiosità</h1>
-          <p className={styles.pageCount}>
-            {loading ? '...' : `${products.length} prodott${products.length === 1 ? 'o' : 'i'}`}
-          </p>
-        </div>
+     <div className={styles.pageHead}>
+  <div
+    className={styles.pageHeadInner}
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 20,
+      flexWrap: 'wrap',
+    }}
+  >
+    <div>
+      <h1 className={styles.pageTitle}>Lasciati guidare dalla curiosità</h1>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+        <p className={styles.pageCount}>
+          {loading ? '...' : `${products.length} prodott${products.length === 1 ? 'o' : 'i'}`}
+        </p>
+
+        {activeCategory !== 'tutti' && (
+          <button
+            onClick={clearCategory}
+            style={{
+              border: '1px solid #C86B3C',
+              color: '#C86B3C',
+              background: 'transparent',
+              borderRadius: 999,
+              padding: '6px 14px',
+              cursor: 'pointer',
+              fontSize: 13,
+            }}
+          >
+            {activeCategoryName} ✕
+          </button>
+        )}
       </div>
+    </div>
 
-      <div className={styles.layout}>
-        <aside className={styles.sidebar}>
-          <div className={styles.sideBlock}>
-            <h2 className={styles.sideLabel}>Cerca</h2>
-            <div className={styles.searchWrap}>
-              <svg className={styles.searchIcon} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
-              </svg>
-              <input type="text" className={styles.searchInput} placeholder="Cerca..."
-                value={search} onChange={(e) => setSearch(e.target.value)} />
-              {search && <button className={styles.searchClear} onClick={() => setSearch('')}>✕</button>}
-            </div>
-          </div>
+    <div className={styles.searchWrap} style={{ width: 280, maxWidth: '100%' }}>
+      <svg className={styles.searchIcon} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input
+        type="text"
+        className={styles.searchInput}
+        placeholder="Cerca..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+      {search && <button className={styles.searchClear} onClick={() => setSearch('')}>✕</button>}
+    </div>
+  </div>
+</div>
 
-          <div className={styles.sideBlock}>
-            <h2 className={styles.sideLabel}>Categoria</h2>
-            <ul className={styles.catList}>
-              {CATEGORIES.map(({ id, label }) => (
-                <li key={id}>
-                  <button
-                    className={`${styles.catBtn} ${activeCategory === id ? styles.catActive : ''}`}
-                    onClick={() => setCategory(id)}
-                  >
-                    {label}
-                    <span className={styles.catCount}>
-                      {id === 'tutti' ? allProducts.length : (countByCategory[id] || 0)}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
 
-          <div className={styles.sideBlock}>
-            <h2 className={styles.sideLabel}>Ordina per</h2>
-            <select className={styles.sortSelect} value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-              <option value="default">Più recenti</option>
-              <option value="price-asc">Prezzo: crescente</option>
-              <option value="price-desc">Prezzo: decrescente</option>
-              <option value="name">Nome A–Z</option>
-            </select>
-          </div>
-        </aside>
 
+
+
+
+
+
+
+      <div className={styles.layout} style={{ display: 'block' }}>
         <section className={styles.grid}>
           {error && <div className={styles.empty}><span className={styles.emptyIcon}>⚠️</span><p>Errore: {error}</p></div>}
           {loading && !error && Array(6).fill(0).map((_, i) => <SkeletonCard key={i} />)}

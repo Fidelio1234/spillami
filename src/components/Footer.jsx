@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom'
 import styles from './Footer.module.css'
 
 export default function Footer() {
+  const linkStyle = { display: 'inline-block', padding: '8px 0' }
   return (
     <footer className={styles.footer}>
-      <div className={styles.inner}>
+      <div className={styles.inner} style={{ paddingBottom: 32 }}>
         <div className={styles.top}>
           {/* Brand */}
                
@@ -23,9 +24,11 @@ export default function Footer() {
               Smart-Shop.it
             </h3>
             <p style={{ fontSize: '14px', lineHeight: 1.7, color: '#B9A896', margin: '0 0 16px' }}>
-              Accessori e spille. Pezzi unici, spedizione sempre inclusa nel prezzo.
+              Creazioni handmade e accessori scelti con cura, spedizione inclusa nel prezzo.
             </p>
+             
             <div style={{ display: 'flex', gap: '12px' }}>
+              {/*          Brand nascosti
               <a href="https://instagram.com/TUO_PROFILO" target="_blank" rel="noopener noreferrer"
                  aria-label="Instagram"
                  style={{
@@ -52,7 +55,7 @@ export default function Footer() {
                   <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
                 </svg>
               </a>
-
+*/}
               <a
   href="https://www.tiktok.com/@TUO_PROFILO"
   target="_blank"
@@ -84,44 +87,65 @@ export default function Footer() {
 
 
 
-          {/* Links */}
-          <div className={styles.col}>
-            <h3 className={styles.colTitle}>Shop</h3>
-            <ul>
-              <li><Link to="/shop">Tutti i prodotti</Link></li>
-             
-            </ul>
-          </div>
+        {/* Links */}
+<div className={styles.col}>
+  <h3 className={styles.colTitle}>Shop</h3>
+  <ul>
+    <li><Link to="/shop" style={linkStyle}>Tutti i prodotti</Link></li>
+  </ul>
+</div>
 
-          <div className={styles.col}>
-            <h3 className={styles.colTitle}>Info</h3>
-            <ul>
-            <li><Link to="/chi-siamo">Chi siamo</Link></li>
-              <li><Link to="/spedizioni">Spedizioni</Link></li>
-              <li><Link to="/resi">Resi e rimborsi</Link></li>
-              <li><Link to="/faq">FAQ</Link></li>
-              <li><Link to="/contatti">Contatti</Link></li>
-            </ul>
-          </div>
+<div className={styles.col}>
+  <h3 className={styles.colTitle}>Info</h3>
+  <ul>
+    <li><Link to="/chi-siamo" style={linkStyle}>Chi siamo</Link></li>
+    <li><Link to="/spedizioni" style={linkStyle}>Spedizioni</Link></li>
+    <li><Link to="/resi" style={linkStyle}>Resi e rimborsi</Link></li>
+    <li><Link to="/faq" style={linkStyle}>FAQ</Link></li>
+    <li><Link to="/contatti" style={linkStyle}>Contatti</Link></li>
+  </ul>
+</div>
 
-          <div className={styles.col}>
-            <h3 className={styles.colTitle}>Account</h3>
-            <ul>
-              <li><Link to="/login">Accedi</Link></li>
-              <li><Link to="/login">Registrati</Link></li>
-              {/*<li><Link to="/cart">Carrello</Link></li>*/}
-            </ul>
-          </div>
+<div className={styles.col}>
+  <h3 className={styles.colTitle}>Account</h3>
+  <ul>
+    <li><Link to="/login" style={linkStyle}>Accedi</Link></li>
+    <li><Link to="/login" style={linkStyle}>Registrati</Link></li>
+  </ul>
+</div>
         </div>
 
-        <div className={styles.bottom}>
-          <p>© {new Date().getFullYear()} SmartShop. Tutti i diritti riservati.</p>
-          <div className={styles.bottomLinks}>
-          <Link to="/privacy">Privacy Policy</Link>
-  <Link to="/termini">Termini e condizioni</Link>
-  <Link to="/privacy#cookie">Cookie</Link>
-          </div>
-        </div>
+
+        <p style={{ fontSize: 12, lineHeight: 1.7, color: '#B9A896', margin: 0 }}>
+  DMI di Ivan De Mitri · P.IVA 04623570753 · Via Cagliari n.6, 73100 Lecce (LE)
+  <br />
+  REA LE-306226 · smartshop.ordini@gmail.com
+</p>
+
+
+
+<div
+  className={styles.bottom}
+  style={{
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 12,
+    marginTop: 16,
+    paddingTop: 16,
+    borderTop: '1px solid rgba(244, 236, 221, 0.12)',
+  }}
+>
+  <p style={{ margin: 0, fontSize: 12, color: '#B9A896' }}>
+    © {new Date().getFullYear()} Smart-Shop.it. Tutti i diritti riservati.
+  </p>
+  <div className={styles.bottomLinks} style={{ display: 'flex', gap: 18, flexWrap: 'wrap' }}>
+  <Link to="/privacy" style={{ fontSize: 12, color: '#B9A896', padding: '8px 0' }}>Privacy Policy</Link>
+<Link to="/termini" style={{ fontSize: 12, color: '#B9A896', padding: '8px 0' }}>Termini e condizioni</Link>
+<Link to="/privacy#cookie" style={{ fontSize: 12, color: '#B9A896', padding: '8px 0' }}>Cookie</Link>
+  </div>
+</div>
       </div>
     </footer>
   )

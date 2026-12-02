@@ -8,7 +8,7 @@ export default function SpedizioniPage() {
         <p className={styles.meta}>DMI di Ivan De Mitri · P.IVA 04261320757</p>
 
         <section className={styles.section}>
-          <h2>Spedizione gratuita</h2>
+          <h2>Spedizione gratuite</h2>
           <p>Tutte le spedizioni sono <strong>gratuite</strong>, senza soglia minima di acquisto.</p>
         </section>
 
@@ -29,7 +29,7 @@ export default function SpedizioniPage() {
 
         <section className={styles.section}>
           <h2>Problemi con la spedizione?</h2>
-          <p>Per qualsiasi problema contattaci a <strong>smartshop2026@libero.it</strong> e ti risponderemo il prima possibile.</p>
+          <p>Per qualsiasi problema contattaci a <strong>smartshop.ordini@gmail.com</strong> e ti risponderemo il prima possibile.</p>
         </section>
 
         <p className={styles.updated}>Ultimo aggiornamento: ottobre 2026</p>
