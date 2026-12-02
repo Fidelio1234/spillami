@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { useState, useEffect, useLayoutEffect } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom'
 import { useAuthStore } from './store/authStore'
 import { supabase } from './lib/supabase'
 import { lazy, Suspense } from 'react'
@@ -73,6 +73,20 @@ function MaintenancePage() {
   )
 }
 
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
+  const navType = useNavigationType()
+
+  useLayoutEffect(() => {
+    // Con "indietro" lascia fare allo Shop, con un'ancora (#) non muovere
+    if (navType === 'POP' || hash) return
+    window.scrollTo(0, 0)
+  }, [pathname, hash, navType])
+
+  return null
+}
+
 function AdminRoute({ children }) {
   const { user, isAdmin, loading } = useAuthStore()
   if (loading) return <div style={{ padding: '4rem', textAlign: 'center' }}>Caricamento...</div>
@@ -86,6 +100,7 @@ function AppLayout() {
   return (
     <>
     <WelcomeModal />
+    <ScrollToTop />
       <Navbar onCartOpen={() => setCartOpen(true)} />
       <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
       <Routes>
