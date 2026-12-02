@@ -19,9 +19,9 @@
   margin: 0 auto;
   padding: 0 2rem;
   height: 80px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
 }
 
@@ -29,8 +29,8 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
+  justify-self: start;
 }
-
 .logoImg {
   height: 70px;
   width: auto;
@@ -44,7 +44,6 @@
   list-style: none;
   gap: 2rem;
   align-items: center;
-  flex: 1;
   justify-content: center;
 }
 
@@ -89,6 +88,7 @@
   align-items: center;
   gap: 1rem;
   flex-shrink: 0;
+  justify-self: end;
 }
 
 .loginLink {
@@ -250,6 +250,6 @@
   }
 
   .linksOpen { display: flex; }
-  .nav { padding: 0 1.25rem; }
+  .nav { display: flex; justify-content: space-between; padding: 0 1.25rem; }
   .dropdown { position: static; transform: none; box-shadow: none; border: none; animation: none; padding-left: 1rem; }
 }

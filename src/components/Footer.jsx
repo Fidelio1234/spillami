@@ -117,9 +117,9 @@ export default function Footer() {
 
 
         <p style={{ fontSize: 12, lineHeight: 1.7, color: '#B9A896', margin: 0 }}>
-  DMI di Ivan De Mitri · P.IVA 04623570753 · Via Cagliari n.6, 73100 Lecce (LE)
+  DMI di Ivan De Mitri · P.IVA 04623570753 
   <br />
-  REA LE-306226 · smartshop.ordini@gmail.com
+
 </p>
 
 
