@@ -43,8 +43,18 @@ export const categoryService = {
     if (error) throw error
     return data
   },
-  async delete(id) {
-    const { error } = await supabase.from('categories').delete().eq('id', id)
+  async setHeadline(id, { text, font, size, italic }) {
+    const { data, error } = await supabase
+      .from('categories')
+      .update({
+        headline: (text || '').trim() || null,
+        headline_font: font || null,
+        headline_size: size ? Number(size) : null,
+        headline_italic: font ? !!italic : null,
+      })
+      .eq('id', id)
+      .select()
     if (error) throw error
-  }
+    if (!data?.length) throw new Error('Frase non salvata: controlla i permessi della tabella categories')
+  },
 }

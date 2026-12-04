@@ -6,9 +6,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
+  position: relative;
+  min-height: 520px;
 }
-
 
 
 .heroTitle {
@@ -409,4 +411,157 @@
   .value { border-right: none; border-top: 0.5px solid var(--border); }
   .value:first-child { border-top: none; }
   .featured { padding: 0 1.25rem; }
+}
+
+
+
+/* ── HERO: prodotti che fluttuano ─────────────────────── */
+.heroContent { position: relative; z-index: 1; }
+
+.heroSide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  pointer-events: none;
+}
+.heroSideLeft { left: 0; }
+.heroSideRight { right: 0; }
+
+.heroItem {
+  position: absolute;
+  width: calc(140px * var(--size));
+  transform: rotate(var(--rot));
+  pointer-events: auto;
+  transition: left 1s ease, right 1s ease, top 1s ease, width 1s ease, transform 1s ease;
+  animation: heroEnter 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  animation-delay: calc(0.2s + var(--delay));
+}
+
+.heroFloat {
+  animation: heroFloat var(--float) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.heroSwap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: heroSwap 0.5s ease both;
+}
+
+.heroCard {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  border: 4px solid #fff;
+  box-shadow: 0 18px 30px rgba(120, 70, 30, 0.22);
+  transition: transform 200ms;
+}
+.heroSwap:hover .heroCard { transform: scale(1.04); }
+
+.heroCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.heroPrice {
+  background: var(--terracotta);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 6px 12px rgba(162, 73, 31, 0.3);
+}
+
+.heroTag {
+  position: absolute;
+  transform: rotate(var(--rot));
+  pointer-events: none;
+  white-space: nowrap;
+  transition: left 1s ease, right 1s ease, top 1s ease, transform 1s ease;
+  animation: heroEnter 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  animation-delay: calc(0.2s + var(--delay));
+}
+.heroTag span {
+  display: block;
+  background: var(--paper);
+  border: 0.5px solid var(--border);
+  color: var(--terra-dark);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  animation: heroFloat var(--float) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+/* Fila di foto per tablet e cellulare */
+.heroRow { display: none; }
+
+@keyframes heroEnter {
+  from { opacity: 0; transform: rotate(var(--rot)) translateY(40px) scale(0.6); }
+  to   { opacity: 1; transform: rotate(var(--rot)); }
+}
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+@keyframes heroSwap {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 1100px) {
+  .heroItem { width: calc(116px * var(--size)); }
+  .heroTag span { font-size: 11px; padding: 6px 12px; }
+}
+
+@media (max-width: 900px) {
+  .hero { min-height: 0; }
+  .heroSide { display: none; }
+  .heroRow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+    margin-top: 2.2rem;
+    width: 100%;
+  }
+  .heroRowCards { display: flex; gap: 14px; justify-content: center; }
+  .heroMini {
+    width: 92px;
+    transform: rotate(var(--rot));
+    animation: heroEnter 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    animation-delay: calc(0.2s + var(--delay));
+  }
+  .heroRowTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .heroRowTags span {
+    background: var(--paper);
+    border: 0.5px solid var(--border);
+    color: var(--terra-dark);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroItem, .heroTag, .heroTag span, .heroFloat, .heroSwap, .heroMini { animation: none !important; }
 }

@@ -4,6 +4,7 @@ import { useCartStore } from '../store/cartStore'
 import { useProducts } from '../hooks/useProducts'
 import { useCategories } from '../hooks/useCategories'
 import styles from './ShopPage.module.css'
+import { headlineStyle } from '../lib/headlineStyle'
 
 const fmt = (n) =>
   new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(n)
@@ -20,6 +21,10 @@ function SkeletonCard() {
     </div>
   )
 }
+const DEFAULT_HEADLINE = 'Lasciati guidare dalla curiosità'
+
+
+
 
 function ShopPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -34,12 +39,32 @@ function ShopPage() {
   const activeCategory = searchParams.get('cat') || 'tutti'
 
   const { products: allProducts, loading, error } = useProducts({ sortBy, category: activeCategory })
-  const { categories: dbCategories } = useCategories()
+  const { categories: dbCategories, loading: catsLoading } = useCategories()
 
   const activeCategoryName =
     dbCategories.find((c) => c.slug === activeCategory)?.name || activeCategory
 
-  const products = useMemo(() => {
+
+
+      // Frase del titolo: quella della categoria, altrimenti quella predefinita
+   // Frase del titolo: quella della categoria, altrimenti quella predefinita
+   const activeCategoryData = dbCategories.find((c) => c.slug === activeCategory)
+   const headline =
+     activeCategory !== 'tutti' && catsLoading
+       ? '\u00A0' // evita il lampeggio della frase predefinita mentre carica
+       : activeCategoryData?.headline?.trim() || DEFAULT_HEADLINE
+ 
+   // Lo stile personalizzato vale solo se la categoria ha una sua frase
+   const hasCustomHeadline = !!activeCategoryData?.headline?.trim()
+   const headlineCss = hasCustomHeadline
+     ? headlineStyle({
+         font: activeCategoryData.headline_font,
+         size: activeCategoryData.headline_size,
+         italic: activeCategoryData.headline_italic,
+       })
+     : undefined
+ 
+   const products = useMemo(() => {
     let list = allProducts
     if (activeCategory !== 'tutti') {
       const currentCat = dbCategories.find((c) => c.slug === activeCategory)
@@ -129,7 +154,7 @@ function ShopPage() {
     }}
   >
     <div>
-      <h1 className={styles.pageTitle}>Lasciati guidare dalla curiosità</h1>
+    <h1 className={styles.pageTitle} style={headlineCss}>{headline}</h1>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
         <p className={styles.pageCount}>
@@ -183,13 +208,31 @@ function ShopPage() {
         <section className={styles.grid}>
           {error && <div className={styles.empty}><span className={styles.emptyIcon}>⚠️</span><p>Errore: {error}</p></div>}
           {loading && !error && Array(6).fill(0).map((_, i) => <SkeletonCard key={i} />)}
-          {!loading && !error && products.length === 0 && (
-            <div className={styles.empty}>
-              <span className={styles.emptyIcon}>🔍</span>
-              <p>Nessun prodotto trovato{search ? ` per "${search}"` : ''}.</p>
-              {search && <button className="btn btn-outline" onClick={() => setSearch('')}>Cancella ricerca</button>}
-            </div>
-          )}
+
+
+         {!loading && !error && products.length === 0 && (
+  search.trim() ? (
+    <div className={styles.empty}>
+      <span className={styles.emptyIcon}>🔍</span>
+      <p>Nessun prodotto trovato per "{search}".</p>
+      <button className="btn btn-outline" onClick={() => setSearch('')}>Cancella ricerca</button>
+    </div>
+  ) : (
+    <div className={styles.empty}>
+      <span className={styles.emptyIcon}>📌</span>
+      <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 26, fontWeight: 500, margin: '0 0 8px' }}>
+        Prodotti in arrivo
+      </h2>
+      <p>
+        Stiamo preparando nuove creazioni per questa categoria.<br />
+        Appuntati questa pagina e torna presto a trovarci!
+      </p>
+      {activeCategory !== 'tutti' && (
+        <button className="btn btn-outline" onClick={clearCategory}>Scopri tutti i prodotti</button>
+      )}
+    </div>
+  )
+)}
           {!loading && !error && products.map((product) => {
             const added = addedIds.has(product.id)
             const imgUrl = product.images?.[0]

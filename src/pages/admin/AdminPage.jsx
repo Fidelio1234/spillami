@@ -4,6 +4,7 @@ import { productService, useAdminKeepAlive } from '../../hooks/useProducts'
 import { useCategories, categoryService } from '../../hooks/useCategories'
 import { supabase } from '../../lib/supabase'
 import styles from './AdminPage.module.css'
+import { HEADLINE_FONTS, headlineStyle } from '../../lib/headlineStyle'
 
 const fmt = (n) =>
   new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(n)
@@ -60,6 +61,11 @@ function ConfirmModal({ open, title, message, onConfirm, onCancel, loading }) {
   )
 }
 
+
+
+
+
+
 function CategoriesManager() {
   const { mainCategories, getChildren, loading, refetch } = useCategories()
   const [newCat, setNewCat] = useState('')
@@ -68,6 +74,8 @@ function CategoriesManager() {
   const [deleting, setDeleting] = useState(null)
   const [error, setError] = useState('')
   const [modal, setModal] = useState({ open: false, id: null, name: '' })
+  const [editing, setEditing] = useState({ id: null, text: '', font: '', size: '', italic: false })
+  const [savingHeadline, setSavingHeadline] = useState(false)
 
   const handleAdd = async (e) => {
     e.preventDefault()
@@ -98,6 +106,124 @@ function CategoriesManager() {
       setDeleting(null)
     }
   }
+
+  const startEdit = (cat) =>
+  setEditing({
+    id: cat.id,
+    text: cat.headline || '',
+    font: cat.headline_font || '',
+    size: cat.headline_size || '',
+    italic: !!cat.headline_italic,
+  })
+const stopEdit = () => setEditing({ id: null, text: '', font: '', size: '', italic: false })
+
+const saveHeadline = async () => {
+  setSavingHeadline(true)
+  setError('')
+  try {
+    await categoryService.setHeadline(editing.id, {
+      text: editing.text,
+      font: editing.font,
+      size: editing.size,
+      italic: editing.italic,
+    })
+    await refetch()
+    stopEdit()
+  } catch (err) {
+    setError('Errore: ' + err.message)
+  } finally {
+    setSavingHeadline(false)
+  }
+}
+
+// Pannello per frase, font e grandezza, visibile solo sulla categoria in modifica
+const headlineEditor = (cat) => {
+  if (editing.id !== cat.id) return null
+  const set = (patch) => setEditing({ ...editing, ...patch })
+  const previewStyle = editing.font
+    ? headlineStyle({ font: editing.font, size: editing.size, italic: editing.italic })
+    : { fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic',
+        ...headlineStyle({ size: editing.size }) }
+
+  return (
+    <div style={{
+      margin: '6px 0 14px 12px', padding: 14, display: 'grid', gap: 12,
+      border: '0.5px solid var(--border)', borderRadius: 10, background: 'var(--paper)',
+    }}>
+      <input
+        className={styles.input}
+        type="text"
+        autoFocus
+        maxLength={80}
+        value={editing.text}
+        onChange={(e) => set({ text: e.target.value })}
+        onKeyDown={(e) => e.key === 'Enter' && saveHeadline()}
+        placeholder="Frase del titolo (vuoto = frase predefinita)"
+      />
+
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+        <select
+          className={styles.select}
+          value={editing.font}
+          onChange={(e) => set({ font: e.target.value })}
+          style={{ minWidth: 240 }}
+        >
+          {HEADLINE_FONTS.map((f) => (
+            <option key={f.id} value={f.id}>{f.label}</option>
+          ))}
+        </select>
+        {editing.font && (
+          <label style={{ fontSize: 13, display: 'flex', gap: 6, alignItems: 'center' }}>
+            <input
+              type="checkbox"
+              checked={editing.italic}
+              onChange={(e) => set({ italic: e.target.checked })}
+            />
+            Corsivo
+          </label>
+        )}
+      </div>
+
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+        <span style={{ fontSize: 13 }}>
+          Grandezza: <strong>{editing.size ? `${editing.size}px` : 'predefinita'}</strong>
+        </span>
+        <input
+          type="range"
+          min="24"
+          max="80"
+          step="2"
+          value={editing.size || 48}
+          onChange={(e) => set({ size: Number(e.target.value) })}
+          style={{ flex: 1, minWidth: 160 }}
+        />
+        <button type="button" className="btn btn-outline" onClick={() => set({ size: '' })}>
+          Predefinita
+        </button>
+      </div>
+
+      <div style={{ padding: '8px 0', color: 'var(--ink)', lineHeight: 1.15, wordBreak: 'break-word', ...previewStyle }}>
+        {editing.text || 'Anteprima della frase'}
+      </div>
+
+      <div style={{ display: 'flex', gap: 8 }}>
+        <button className="btn btn-terra" onClick={saveHeadline} disabled={savingHeadline}>
+          {savingHeadline ? '...' : 'Salva'}
+        </button>
+        <button className="btn btn-outline" onClick={stopEdit}>Annulla</button>
+      </div>
+    </div>
+  )
+}
+
+
+
+
+
+  const phrase = (cat) =>
+    cat.headline && (
+      <em style={{ fontSize: 12, color: 'var(--ink-muted)', marginLeft: 8 }}>“{cat.headline}”</em>
+    )
 
   return (
     <div className={styles.categoriesSection}>
@@ -135,15 +261,23 @@ function CategoriesManager() {
         ) : mainCategories.map((cat) => (
           <div key={cat.id} className={styles.catTreeItem}>
             <div className={styles.catChip}>
-              <span>📁 {cat.name}</span>
+              <span>📁 {cat.name}{phrase(cat)}</span>
+              <button className={styles.catDelete} title="Frase del titolo"
+                onClick={() => startEdit(cat)}>✎</button>
               <button className={styles.catDelete}
                 onClick={() => setModal({ open: true, id: cat.id, name: cat.name })}>✕</button>
             </div>
+            {headlineEditor(cat)}
             {getChildren(cat.id).map((child) => (
-              <div key={child.id} className={styles.catChipChild}>
-                <span>↳ {child.name}</span>
-                <button className={styles.catDelete}
-                  onClick={() => setModal({ open: true, id: child.id, name: child.name })}>✕</button>
+              <div key={child.id}>
+                <div className={styles.catChipChild}>
+                  <span>↳ {child.name}{phrase(child)}</span>
+                  <button className={styles.catDelete} title="Frase del titolo"
+                    onClick={() => startEdit(child)}>✎</button>
+                  <button className={styles.catDelete}
+                    onClick={() => setModal({ open: true, id: child.id, name: child.name })}>✕</button>
+                </div>
+                {headlineEditor(child)}
               </div>
             ))}
           </div>
@@ -152,6 +286,14 @@ function CategoriesManager() {
     </div>
   )
 }
+
+
+
+
+
+
+
+
 
 function AdminDashboard({ products, loading }) {
   const totalValue = products.reduce((s, p) => s + p.price * p.stock, 0)
