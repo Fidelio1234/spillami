@@ -57,4 +57,9 @@ export const categoryService = {
     if (error) throw error
     if (!data?.length) throw new Error('Frase non salvata: controlla i permessi della tabella categories')
   },
+
+  async delete(id) {
+    const { error } = await supabase.from('categories').delete().eq('id', id)
+    if (error) throw error
+  },
 }
