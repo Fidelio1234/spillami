@@ -453,25 +453,8 @@
   width: fit-content;
 }
 
-.catDelete {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 11px;
-  line-height: 1;
-  padding: 2px 4px;
-  border-radius: 50%;
-  transition: all 150ms;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
 
-.catChip .catDelete { color: rgba(248,244,237,0.6); }
-.catChip .catDelete:hover { color: white; background: rgba(255,255,255,0.2); }
-.catChipChild .catDelete { color: var(--ink-faint); }
-.catChipChild .catDelete:hover { color: #c0392b; }
+
 
 /* ── RESPONSIVE ───────────────────── */
 @media (max-width: 1024px) {
@@ -486,3 +469,31 @@
   .tableHead span:nth-child(4), .tableRow > :nth-child(4) { display: none; }
   .catForm { flex-direction: column; }
 }
+
+
+.catChip .catEdit,
+.catChip .catDelete,
+.catChipChild .catEdit,
+.catChipChild .catDelete {
+  all: unset;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.catChip .catEdit,
+.catChipChild .catEdit { background-color: #C86B3C; }
+.catChip .catDelete,
+.catChipChild .catDelete { background-color: #B3261E; }
+.catChip .catEdit:hover,
+.catChipChild .catEdit:hover { background-color: #A2491F; }
+.catChip .catDelete:hover,
+.catChipChild .catDelete:hover { background-color: #8F1D17; }

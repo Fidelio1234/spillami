@@ -2,7 +2,6 @@
 export const HEADLINE_FONTS = [
     { id: '', label: 'Predefinito del sito', css: '' },
     { id: 'Playfair Display', label: 'Playfair Display — elegante', css: "'Playfair Display', Georgia, serif" },
-    { id: 'Cormorant Garamond', label: 'Cormorant Garamond — raffinato', css: "'Cormorant Garamond', Georgia, serif" },
     { id: 'Lora', label: 'Lora — classico', css: "'Lora', Georgia, serif" },
     { id: 'DM Sans', label: 'DM Sans — moderno', css: "'DM Sans', system-ui, sans-serif" },
     { id: 'Montserrat', label: 'Montserrat — deciso', css: "'Montserrat', system-ui, sans-serif" },

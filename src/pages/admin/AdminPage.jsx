@@ -62,7 +62,22 @@ function ConfirmModal({ open, title, message, onConfirm, onCancel, loading }) {
 }
 
 
-
+const iconBtn = (color) => ({
+  background: 'none',
+  border: 'none',
+  outline: 'none',
+  boxShadow: 'none',
+  padding: 0,
+  width: 20,
+  height: 20,
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  fontSize: 14,
+  lineHeight: 1,
+  cursor: 'pointer',
+  color,
+})
 
 
 
@@ -262,20 +277,22 @@ const headlineEditor = (cat) => {
           <div key={cat.id} className={styles.catTreeItem}>
             <div className={styles.catChip}>
               <span>📁 {cat.name}{phrase(cat)}</span>
-              <button className={styles.catDelete} title="Frase del titolo"
-                onClick={() => startEdit(cat)}>✎</button>
-              <button className={styles.catDelete}
-                onClick={() => setModal({ open: true, id: cat.id, name: cat.name })}>✕</button>
+              <button style={iconBtn('#E08A5B')} title="Frase del titolo"
+  onClick={() => startEdit(cat)}>✎</button>
+<button style={iconBtn('#E5484D')}
+  onClick={() => setModal({ open: true, id: cat.id, name: cat.name })}>✕</button>
+             
             </div>
             {headlineEditor(cat)}
             {getChildren(cat.id).map((child) => (
               <div key={child.id}>
                 <div className={styles.catChipChild}>
                   <span>↳ {child.name}{phrase(child)}</span>
-                  <button className={styles.catDelete} title="Frase del titolo"
-                    onClick={() => startEdit(child)}>✎</button>
-                  <button className={styles.catDelete}
-                    onClick={() => setModal({ open: true, id: child.id, name: child.name })}>✕</button>
+                  <button style={iconBtn('#E08A5B')} title="Frase del titolo"
+  onClick={() => startEdit(child)}>✎</button>
+<button style={iconBtn('#E5484D')}
+  onClick={() => setModal({ open: true, id: child.id, name: child.name })}>✕</button>
+                 
                 </div>
                 {headlineEditor(child)}
               </div>
