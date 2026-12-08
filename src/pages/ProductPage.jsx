@@ -4,6 +4,7 @@ import { useCartStore } from '../store/cartStore'
 import { useProduct } from '../hooks/useProducts'
 import styles from './ProductPage.module.css'
 import { supabase } from '../lib/supabase'
+import Seo from '../components/Seo'
 
 
 const fmt = (n) =>
@@ -56,6 +57,9 @@ export default function ProductPage() {
 
   const images = product.images?.length ? product.images : null
 
+  const seoDesc = (product.description || '').replace(/\s+/g, ' ').trim().slice(0, 155)
+const seoUrl = `https://www.smart-shop.it/product/${id}`
+
   const handleAdd = () => {
     addItem(product, qty)
     setAdded(true)
@@ -64,6 +68,29 @@ export default function ProductPage() {
 
   return (
     <main className={styles.page}>
+      <Seo
+  title={`${product.name} — Smart-Shop.it`}
+  description={seoDesc}
+  image={images?.[0]}
+  url={seoUrl}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    image: product.images || [],
+    description: seoDesc,
+    sku: String(id),
+    offers: {
+      '@type': 'Offer',
+      url: seoUrl,
+      priceCurrency: 'EUR',
+      price: Number(product.price).toFixed(2),
+      availability: product.stock > 0
+        ? 'https://schema.org/InStock'
+        : 'https://schema.org/OutOfStock',
+    },
+  }}
+/>
     <button
       onClick={() => navigate(-1)}
       style={{
