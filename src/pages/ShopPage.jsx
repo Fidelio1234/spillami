@@ -21,7 +21,7 @@ function SkeletonCard() {
     </div>
   )
 }
-const DEFAULT_HEADLINE = 'Lasciati guidare dalla curiosità'
+const DEFAULT_HEADLINE = ''
 
 
 
@@ -224,8 +224,8 @@ function ShopPage() {
         Prodotti in arrivo
       </h2>
       <p>
-        Stiamo preparando nuove creazioni per questa categoria.<br />
-        Appuntati questa pagina e torna presto a trovarci!
+        Pss...ehi, tu! Si, proprio tu!.<br />
+        Appuntati questa pagina: a breve arriveranno tante novità!
       </p>
       {activeCategory !== 'tutti' && (
         <button className="btn btn-outline" onClick={clearCategory}>Scopri tutti i prodotti</button>

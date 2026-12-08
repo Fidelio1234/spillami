@@ -24,7 +24,7 @@ export default function Footer() {
               Smart-Shop.it
             </h3>
             <p style={{ fontSize: '14px', lineHeight: 1.7, color: '#B9A896', margin: '0 0 16px' }}>
-              Creazioni handmade e accessori scelti con cura, spedizione inclusa nel prezzo.
+              Creazioni handmade e accessori scelti con cura. Spedizione inclusa nel prezzo.
             </p>
              
             <div style={{ display: 'flex', gap: '12px' }}>
@@ -57,7 +57,7 @@ export default function Footer() {
               </a>
 */}
               <a
-  href="https://www.tiktok.com/@TUO_PROFILO"
+  href="https://www.tiktok.com/@smartshop.it"
   target="_blank"
   rel="noopener noreferrer"
   aria-label="TikTok"
@@ -117,7 +117,7 @@ export default function Footer() {
 
 
         <p style={{ fontSize: 12, lineHeight: 1.7, color: '#B9A896', margin: 0 }}>
-  DMI di Ivan De Mitri · P.IVA 04623570753 
+  P.IVA 04623570753 
   <br />
 
 </p>
