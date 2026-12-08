@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /checkout
+Disallow: /account
+Disallow: /login
+
+Sitemap: https://www.smart-shop.it/sitemap.xml
