@@ -5,6 +5,7 @@ import { useProducts } from '../hooks/useProducts'
 import { useCategories } from '../hooks/useCategories'
 import styles from './ShopPage.module.css'
 import { headlineStyle } from '../lib/headlineStyle'
+import Seo from '../components/Seo'
 
 const fmt = (n) =>
   new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(n)
@@ -142,6 +143,23 @@ function ShopPage() {
 
   return (
     <main className={styles.page}>
+      <Seo
+  title={
+    activeCategory !== 'tutti' && activeCategoryData
+      ? `${activeCategoryData.name} — Smart-Shop.it`
+      : 'Shop — Smart-Shop.it'
+  }
+  description={
+    activeCategory !== 'tutti' && activeCategoryData
+      ? `Scopri la categoria ${activeCategoryData.name} su Smart-Shop.it: creazioni fatte a mano, spedizione sempre gratuita.`
+      : 'Tutti i prodotti di Smart-Shop.it: creazioni handmade e selezione di accessori, borse e idee regalo. Spedizione sempre gratuita.'
+  }
+  url={
+    activeCategory !== 'tutti'
+      ? `https://www.smart-shop.it/shop?cat=${activeCategory}`
+      : 'https://www.smart-shop.it/shop'
+  }
+/>
      <div className={styles.pageHead}>
   <div
     className={styles.pageHeadInner}

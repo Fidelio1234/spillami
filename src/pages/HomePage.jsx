@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useCartStore } from '../store/cartStore'
 import { supabase } from '../lib/supabase'
 import styles from './HomePage.module.css'
+import Seo from '../components/Seo'
 
 const fmt = (n) =>
   new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(n)
@@ -135,6 +136,11 @@ export default function HomePage() {
     <main>
       {/* ── HERO ─────────────────────────────── */}
       <section className={styles.hero}>
+      <Seo
+  title="Smart-Shop.it — Shop Smart. Expect More."
+  description="Creazioni handmade e una selezione di accessori, borse e idee regalo scelti con cura. Spedizione sempre gratuita."
+  url="https://www.smart-shop.it/"
+/>
         {/* Lati sinistro e destro: prodotti che fluttuano + etichette */}
         {['left', 'right'].map((side) => (
           <div
