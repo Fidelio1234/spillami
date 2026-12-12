@@ -253,3 +253,13 @@
   .nav { display: flex; justify-content: space-between; padding: 0 1.25rem; }
   .dropdown { position: static; transform: none; box-shadow: none; border: none; animation: none; padding-left: 1rem; }
 }
+
+/* ── TELEFONI STRETTI (verticale) ─── */
+@media (max-width: 480px) {
+  .nav { padding: 0 1rem; gap: 0.5rem; height: 64px; }
+  .logoImg { height: 44px; max-width: 150px; }
+  .right { gap: 0.6rem; }
+  .loginLink { font-size: 11px; letter-spacing: 0.04em; }
+  .cartBtn { width: 36px; height: 36px; }
+  .links { top: 64px; padding: 1.25rem; }
+}
