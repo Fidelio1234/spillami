@@ -137,8 +137,8 @@ export default function HomePage() {
       {/* ── HERO ─────────────────────────────── */}
       <section className={styles.hero}>
       <Seo
-  title="Smart-Shop.it — Shop Smart. Expect More."
-  description="Creazioni handmade e una selezione di accessori, borse e idee regalo scelti con cura. Spedizione sempre gratuita."
+  title="SmartShop: Creatività, idee e prodotti selezionati"
+  description="Un mondo di creazioni handmade, accessori e articoli scelti con cura. Tante idee, spedizione sempre gratuita."
   url="https://www.smart-shop.it/"
 />
         {/* Lati sinistro e destro: prodotti che fluttuano + etichette */}
