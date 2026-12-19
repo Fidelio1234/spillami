@@ -45,6 +45,7 @@ async function main() {
     `\n</urlset>\n`
 
   writeFileSync('public/sitemap.xml', xml)
+  writeFileSync('public/sitemap-prodotti.xml', xml)
   console.log(`[sitemap] generata con ${urls.length} URL (${products.length} prodotti)`)
 }
 
