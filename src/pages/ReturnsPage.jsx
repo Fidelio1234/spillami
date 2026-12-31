@@ -32,6 +32,11 @@ export default function ReturnsPage() {
         e il prodotto: ti spiegheremo come restituirlo.
       </p>
 
+      <p style={p}>
+        Il rimborso viene effettuato entro 14 giorni dal momento in cui riceviamo il prodotto restituito,
+        con lo stesso metodo di pagamento usato per l'acquisto.
+      </p>
+      
       <h2 style={h2}>Contatti</h2>
       <p style={p}>Per qualsiasi domanda scrivici a <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
     </main>
