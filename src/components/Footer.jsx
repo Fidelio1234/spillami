@@ -99,8 +99,7 @@ export default function Footer() {
   <h3 className={styles.colTitle}>Info</h3>
   <ul>
     <li><Link to="/chi-siamo" style={linkStyle}>Chi siamo</Link></li>
-    <li><Link to="/spedizioni" style={linkStyle}>Spedizioni</Link></li>
-    <li><Link to="/resi" style={linkStyle}>Resi e rimborsi</Link></li>
+    <li><Link to="/resi" style={linkStyle}>Spedizioni e resi</Link></li>
     <li><Link to="/faq" style={linkStyle}>FAQ</Link></li>
     <li><Link to="/contatti" style={linkStyle}>Contatti</Link></li>
   </ul>
