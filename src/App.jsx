@@ -16,6 +16,7 @@ import AccountPage from './pages/AccountPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import CheckoutPage from './pages/CheckoutPage'
 import OrderSuccessPage from './pages/OrderSuccessPage'
+import ReturnsPage from './pages/ReturnsPage'
 import TerminiPage from './pages/TerminiPage'
 import PrivacyPage from './pages/PrivacyPage'
 import ResiPage from './pages/ResiPage'
@@ -110,6 +111,7 @@ function AppLayout() {
         <Route path="/account" element={<AccountPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/order-success" element={<OrderSuccessPage />} />
+        <Route path="/resi" element={<ReturnsPage />} />
         <Route path="/termini" element={<TerminiPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/resi" element={<ResiPage />} />
